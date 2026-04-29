@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Persona Chatbot</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="sidebar" aria-label="Personas">
+        <div>
+          <p class="eyebrow">Persona Chatbot</p>
+          <h1>Choose a mentor</h1>
+        </div>
+        <div id="personaButtons" class="persona-list"></div>
+      </section>
+
+      <section class="chat-shell" aria-label="Chat">
+        <header class="chat-header">
+          <div>
+            <p class="eyebrow">Active persona</p>
+            <h2 id="activePersona">Loading...</h2>
+            <p id="personaAccent" class="accent"></p>
+          </div>
+          <button id="resetButton" class="ghost-button" type="button">Reset</button>
+        </header>
+
+        <div id="suggestions" class="suggestions" aria-label="Suggested questions"></div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div id="typing" class="typing hidden">Typing...</div>
+
+        <form id="chatForm" class="composer">
+          <label class="sr-only" for="messageInput">Message</label>
+          <textarea id="messageInput" rows="2" placeholder="Ask your question..." required></textarea>
+          <button id="sendButton" type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

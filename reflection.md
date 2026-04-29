@@ -1,0 +1,9 @@
+# Reflection
+
+Building this chatbot made the GIGO principle very visible: the quality of the model's output depends heavily on the quality of the prompt it receives. A generic prompt such as "be helpful like a mentor" would produce generic advice, so each persona needed a clearer operating style, a defined audience, and examples of how to respond. The few-shot examples were especially useful because they show the model the tone, structure, and level of detail expected before the user even sends a question.
+
+What worked best was separating the three personas by their mentoring function. Anshuman's prompt is more direct and accountability-focused, so it works well for learners who are stuck in inconsistency or procrastination. Abhimanyu's prompt is more strategic, connecting preparation choices to career outcomes and long-term positioning. Kshitij's prompt is more concept-first, which makes it useful for DSA explanations and debugging a learner's thought process. Giving each persona a different job made the chatbot feel less like three name labels on the same assistant.
+
+The backend design also reinforced a good engineering habit: secrets should stay outside the code. The API key is read only from `GROQ_API_KEY`, and `.env` is ignored so a real key is not committed. The frontend sends only the selected persona and recent messages; the backend owns the system prompt so users cannot accidentally change it from the browser.
+
+If I improved this further, I would spend more time on deeper public research for each mentor and annotate the prompt with direct source links. I would also add persistent chat history, better markdown rendering, and a small evaluation set to compare whether each persona stays distinct over many questions. Finally, I would deploy the app and add screenshots to the README so evaluators can verify the live experience quickly. That would turn this from a working minimal submission into a more reliable product demo.
